@@ -6,7 +6,7 @@ Site estático feito com [Hugo](https://gohugo.io/), tema [Lowkey](https://githu
 
 ## Requisitos
 
-- **Hugo extended** 0.110.0 ou superior (o build do GitHub Actions usa a 0.154.5). A versão extended é obrigatória porque o tema processa CSS com PostCSS.
+- **Hugo extended** 0.158.0 ou superior (o build do GitHub Actions usa a 0.174.0). A versão extended é obrigatória porque o tema processa CSS com PostCSS.
 - **Node.js** com npm, para as dependências de build do CSS (Tailwind, PostCSS, autoprefixer, cssnano).
 - **Dart Sass** só no CI. Localmente não é necessário.
 

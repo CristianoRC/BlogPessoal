@@ -40,7 +40,7 @@ Para instanciar você precisa apenas selecionar a linguagem que os dados serão 
 var faker = new Faker("pt_BR");
 ```
 
-Após a instância ser criada é simples, basta chamar as propriedades e métodos disponíveis. Essas informações são agrupadas por categorias como endereços e financeiro. Para obter todas as categorias disponíveis, acesse o [repositório](http://dotnet%20add%20package%20Bogus%20--version%2028.4.4).
+Após a instância ser criada é simples, basta chamar as propriedades e métodos disponíveis. Essas informações são agrupadas por categorias como endereços e financeiro. Para obter todas as categorias disponíveis, acesse o [repositório](https://github.com/bchavez/Bogus).
 
 ```csharp
 var faker = new Faker("pt_BR");
