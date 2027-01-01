@@ -1,5 +1,5 @@
 {{- $p := site.Params -}}
-# Blog de Cristiano Raffi Cunha (Cristiano Cunha)
+# Blog de Cristiano Cunha (Cristiano Raffi Cunha)
 
 > {{ $p.description }}
 

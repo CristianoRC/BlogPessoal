@@ -10,7 +10,7 @@
   "@type" "Person"
   "@id" $pid
   "name" $p.nome
-  "alternateName" (slice $p.nomeCurto "CristianoRC")
+  "alternateName" (slice $p.nomeCompleto "CristianoRC")
   "url" $p.links.site
   "image" (printf "%simg/cristiano-cunha.jpg" $p.links.site)
   "jobTitle" $p.cargo
