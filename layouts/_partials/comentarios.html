@@ -5,31 +5,37 @@
   <script>
     (function () {
       var root = document.documentElement;
+      var secao = document.getElementById('comentarios');
       function tema() { return root.dataset.theme === 'dark' ? 'dark_dimmed' : 'light'; }
-      var cfg = {
-        'repo': {{ .repo }},
-        'repo-id': {{ .repoId }},
-        'category': {{ .category }},
-        'category-id': {{ .categoryId }},
-        'mapping': 'pathname',
-        'strict': '1',
-        'reactions-enabled': '1',
-        'emit-metadata': '0',
-        'input-position': 'top',
-        'theme': tema(),
-        'lang': 'pt',
-        'loading': 'lazy'
-      };
-      var s = document.createElement('script');
-      s.src = 'https://giscus.app/client.js';
-      s.async = true;
-      s.crossOrigin = 'anonymous';
-      Object.keys(cfg).forEach(function (k) { s.setAttribute('data-' + k, cfg[k]); });
-      document.currentScript.after(s);
-      new MutationObserver(function () {
-        var f = document.querySelector('iframe.giscus-frame');
-        if (f) f.contentWindow.postMessage({ giscus: { setConfig: { theme: tema() } } }, 'https://giscus.app');
-      }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+      function carregar() {
+        var cfg = {
+          'repo': {{ .repo }},
+          'repo-id': {{ .repoId }},
+          'category': {{ .category }},
+          'category-id': {{ .categoryId }},
+          'mapping': 'pathname',
+          'strict': '1',
+          'reactions-enabled': '1',
+          'emit-metadata': '0',
+          'input-position': 'top',
+          'theme': tema(),
+          'lang': 'pt'
+        };
+        var s = document.createElement('script');
+        s.src = 'https://giscus.app/client.js';
+        s.async = true;
+        s.crossOrigin = 'anonymous';
+        Object.keys(cfg).forEach(function (k) { s.setAttribute('data-' + k, cfg[k]); });
+        secao.appendChild(s);
+        new MutationObserver(function () {
+          var f = document.querySelector('iframe.giscus-frame');
+          if (f) f.contentWindow.postMessage({ giscus: { setConfig: { theme: tema() } } }, 'https://giscus.app');
+        }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+      }
+      if (!('IntersectionObserver' in window)) { carregar(); return; }
+      new IntersectionObserver(function (entradas, obs) {
+        if (entradas.some(function (e) { return e.isIntersecting; })) { obs.disconnect(); carregar(); }
+      }, { rootMargin: '200px 0px' }).observe(secao);
     })();
   </script>
 </section>

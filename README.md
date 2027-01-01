@@ -59,7 +59,7 @@ O domínio customizado vem do arquivo [CNAME](CNAME). Se ele for removido do rep
 | Caminho | Conteúdo |
 | --- | --- |
 | [config/_default/hugo.toml](config/_default/hugo.toml) | baseURL, idioma, paginação, realce de código, saída `llms.txt` |
-| [config/_default/params.toml](config/_default/params.toml) | nome, cargo, e-mail, links dos perfis, ids de verificação, do Clarity e do giscus |
+| [config/_default/params.toml](config/_default/params.toml) | nome, cargo, e-mail, links dos perfis, ids de verificação e do giscus |
 | [config/_default/menus.toml](config/_default/menus.toml) | menu do topo e páginas do site principal listadas no rodapé |
 | [layouts/](layouts/) | templates: `home`, `page` (artigo), `section`, `taxonomy`, `term`, `404` e as partials em `_partials/` |
 | [layouts/_markup/](layouts/_markup/) | render hooks do Markdown: links externos em outra aba, imagens com dimensões, tabelas com rolagem |
