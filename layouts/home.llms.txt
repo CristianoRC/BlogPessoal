@@ -1,0 +1,18 @@
+{{- $p := site.Params -}}
+# Blog de Cristiano Raffi Cunha (Cristiano Cunha)
+
+> {{ $p.description }}
+
+Blog: {{ site.Home.Permalink }}
+Site oficial: {{ $p.links.site }}
+Sobre o autor: {{ $p.links.site }}sobre/
+
+## Artigos
+{{ range where site.RegularPages "Section" "posts" }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }} ({{ .Date.Format "2006-01-02" }})
+{{- end }}
+
+## Categorias
+{{ range site.Taxonomies.categories.ByCount }}
+- [{{ .Page.Title }}]({{ .Page.Permalink }}): {{ .Count }} {{ if eq .Count 1 }}artigo{{ else }}artigos{{ end }}
+{{- end }}

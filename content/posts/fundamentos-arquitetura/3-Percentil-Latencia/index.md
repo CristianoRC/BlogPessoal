@@ -12,7 +12,7 @@ tags:
   - Percentil
   - Observabilidade
 images:
-  - /posts/fundamentos-arquitetura/percentil-latencia/images/capa.png
+  - /posts/fundamentos-arquitetura/3-percentil-latencia/images/capa.png
 math: true
 ---
 

@@ -1,0 +1,58 @@
+{{- /* Recebe dict com "pagina", "desc" e "img" (já calculados no head). */ -}}
+{{- $pg := .pagina -}}
+{{- $p := site.Params -}}
+{{- $home := site.Home.Permalink -}}
+{{- $pid := printf "%s#person" $p.links.site -}}
+{{- $wid := printf "%s#website" $home -}}
+{{- $bid := printf "%s#blog" $home -}}
+{{- $nomeBlog := printf "Blog de %s" $p.nomeCurto -}}
+{{- $person := dict
+  "@type" "Person"
+  "@id" $pid
+  "name" $p.nome
+  "alternateName" (slice $p.nomeCurto "CristianoRC")
+  "url" $p.links.site
+  "image" (printf "%simg/cristiano-cunha.jpg" $p.links.site)
+  "jobTitle" $p.cargo
+  "sameAs" (slice $p.links.linkedin $p.links.github $p.links.youtube $p.links.slideshare)
+-}}
+{{- $graph := slice
+  (dict "@type" "WebSite" "@id" $wid "url" $home "name" $nomeBlog "inLanguage" "pt-BR" "publisher" (dict "@id" $pid))
+  $person
+  (dict "@type" "Blog" "@id" $bid "url" $home "name" $nomeBlog "description" $p.description "inLanguage" "pt-BR" "author" (dict "@id" $pid) "publisher" (dict "@id" $pid) "isPartOf" (dict "@id" $wid))
+-}}
+{{- if and $pg.IsPage (eq $pg.Section "posts") -}}
+  {{- $post := dict
+    "@type" "BlogPosting"
+    "@id" (printf "%s#artigo" $pg.Permalink)
+    "headline" $pg.Title
+    "description" .desc
+    "url" $pg.Permalink
+    "mainEntityOfPage" $pg.Permalink
+    "image" .img
+    "datePublished" ($pg.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" ($pg.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "inLanguage" "pt-BR"
+    "wordCount" $pg.WordCount
+    "author" (dict "@id" $pid)
+    "publisher" (dict "@id" $pid)
+    "isPartOf" (dict "@id" $bid)
+  -}}
+  {{- with $pg.GetTerms "tags" -}}
+    {{- $tags := slice }}{{ range . }}{{ $tags = $tags | append .LinkTitle }}{{ end -}}
+    {{- $post = merge $post (dict "keywords" (delimit $tags ", ")) -}}
+  {{- end -}}
+  {{- with $pg.GetTerms "categories" -}}
+    {{- $cats := slice }}{{ range . }}{{ $cats = $cats | append .LinkTitle }}{{ end -}}
+    {{- $post = merge $post (dict "articleSection" $cats) -}}
+  {{- end -}}
+  {{- $graph = $graph | append $post -}}
+{{- else if not $pg.IsHome -}}
+  {{- $graph = $graph | append (dict "@type" "CollectionPage" "@id" (printf "%s#webpage" $pg.Permalink) "url" $pg.Permalink "name" $pg.Title "description" .desc "inLanguage" "pt-BR" "isPartOf" (dict "@id" $wid) "about" (dict "@id" $pid)) -}}
+{{- end -}}
+{{- if not $pg.IsHome -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" (slice
+    (dict "@type" "ListItem" "position" 1 "name" "Blog" "item" $home)
+    (dict "@type" "ListItem" "position" 2 "name" $pg.Title "item" $pg.Permalink))) -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

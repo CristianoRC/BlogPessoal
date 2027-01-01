@@ -1,31 +1,16 @@
-# Homepage Config
-isSinglePage = true
+nome = 'Cristiano Raffi Cunha'
+nomeCurto = 'Cristiano Cunha'
+cargo = 'Staff Software Engineer & Arquiteto de Software'
+email = 'contato@cristianoprogramador.com'
+description = 'Blog de Cristiano Raffi Cunha (Cristiano Cunha), Staff Software Engineer e Arquiteto de Software: artigos sobre arquitetura de software, engenharia de plataforma, segurança de aplicações e .NET.'
+imagem = 'img/cristiano-cunha-og.jpg'
+clarity = 'lqsdiscks0'
+google = 'LAWss35SXDdovnnYs9qjxYEiRV0qIfDqXcPHWL_i_xM'
+bing = 'CDC4BE55A84F0A50CEFE5AC4AF2D444E'
 
-# Meta Config
-description = "Blog Tecnico - Cristiano Raffi Cunha"
-
-# Header Configuration
-avatar = "img/profile-picture.jpg"
-
-#favicon
-favicon = "icons/favicon.ico"
-
-[emoji]
-enableEmoji = true
-
-
-# giscus is a comment system based on GitHub Discussions. see https://giscus.app
-[giscus]       
-    enable = false
-    repo = ""
-    repoId = ""
-    category = "Announcements"
-    categoryId = ""
-    # mapping = "pathname"  # comment value is the default value
-    # strict = 0
-    # reactionsEnabled = 1
-    # emitMetadata = 0
-    # inputPosition = "top"
-    # theme = "light"
-    # lang = "zh-CN"
-    # lazyLoading = true
+[links]
+  site = 'https://www.cristianoprogramador.com/'
+  linkedin = 'https://www.linkedin.com/in/cristianorc/'
+  github = 'https://github.com/CristianoRC'
+  youtube = 'https://www.youtube.com/@CristianoRaffiCunha'
+  slideshare = 'https://www.slideshare.net/CristianoRaffiCunha'

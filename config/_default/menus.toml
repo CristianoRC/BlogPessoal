@@ -1,42 +1,47 @@
+# Menu do topo do blog.
 [[main]]
-    identifier = "home"
-    name = "Home"
-    url = "/"
-    weight = 1
-
+  name = 'Artigos'
+  pageRef = '/'
+  weight = 1
 [[main]]
-    identifier = "categories"
-    name = "Categorias"
-    url = "/categories"
-    weight = 2
-
+  name = 'Categorias'
+  pageRef = '/categories'
+  weight = 2
 [[main]]
-    identifier = "tags"
-    name = "Tags"
-    url = "/tags"
-    weight = 3
-
+  name = 'Tags'
+  pageRef = '/tags'
+  weight = 3
 [[main]]
-identifier = "sobre"
-name = "Sobre"
-url = "https://www.cristianoprogramador.com/"
-weight = 4
-    
-# Social Media Configuration
-[[social]]
-    identifier = "github"
-    name = "GitHub"
-    url = "https://github.com/cristianorc"
-    weight = 1
+  name = 'Sobre'
+  url = 'https://www.cristianoprogramador.com/sobre/'
+  weight = 4
+[[main]]
+  name = 'Palestras'
+  url = 'https://www.cristianoprogramador.com/palestras/'
+  weight = 5
 
-[[social]]
-    identifier = "youtube"
-    name = "Youtube"
-    url = "http://www.youtube.com/c/CristianoRaffiCunha"
-    weight = 2
-
-[[social]]
-    identifier = "linkedin"
-    name = "LinkedIn"
-    url = "https://www.linkedin.com/in/cristianorc/"
-    weight = 3
+# Páginas do site principal, listadas no rodapé.
+[[site]]
+  name = 'Início'
+  url = 'https://www.cristianoprogramador.com/'
+  weight = 1
+[[site]]
+  name = 'Sobre'
+  url = 'https://www.cristianoprogramador.com/sobre/'
+  weight = 2
+[[site]]
+  name = 'Currículo'
+  url = 'https://www.cristianoprogramador.com/curriculo/'
+  weight = 3
+[[site]]
+  name = 'Segurança'
+  url = 'https://www.cristianoprogramador.com/seguranca/'
+  weight = 4
+[[site]]
+  name = 'Palestras'
+  url = 'https://www.cristianoprogramador.com/palestras/'
+  weight = 5
+[[site]]
+  name = 'Cursos'
+  url = 'https://www.cristianoprogramador.com/cursos/'
+  weight = 6

@@ -1,6 +1,4 @@
 ---
 title: "C#"
-draft: false
+lead: Recursos da linguagem, bibliotecas e dicas do dia a dia com C# e .NET.
 ---
-
-Publicações sbre .NET CSharp

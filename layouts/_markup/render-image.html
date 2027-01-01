@@ -1,0 +1,15 @@
+{{- /*
+  Imagens escritas em Markdown: resolve o recurso do bundle para sair com largura e
+  altura (evita salto de layout), carrega sob demanda a partir da segunda imagem e
+  vira figura com legenda quando a imagem tem título.
+*/ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $img := .Page.Resources.Get (strings.TrimPrefix "./" $u.Path) -}}
+{{- $prioridade := eq .Ordinal 0 -}}
+{{- with .Title }}<figure>{{ end -}}
+{{- if $img -}}
+<img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .PlainText }}"{{ if $prioridade }} fetchpriority="high"{{ else }} loading="lazy" decoding="async"{{ end }}>
+{{- else -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ if not $prioridade }} loading="lazy" decoding="async"{{ end }}>
+{{- end -}}
+{{- with .Title }}<figcaption>{{ . }}</figcaption></figure>{{ end -}}

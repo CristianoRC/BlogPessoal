@@ -1,0 +1,13 @@
+<ol class="lista">
+  {{ range . }}
+  <li>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ with .Description | default (.Summary | plainify | htmlUnescape | truncate 180) }}<p>{{ . }}</p>{{ end }}
+    <p class="meta">
+      {{ with .GetTerms "categories" }}<span>{{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}</span>{{ end }}
+      <span>{{ .ReadingTime }} min de leitura</span>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+    </p>
+  </li>
+  {{ end }}
+</ol>

@@ -1,0 +1,14 @@
+{{- /*
+  Imagem de capa de um artigo, como recurso da página (com largura e altura).
+  Usa a primeira entrada de "images" no front matter quando ela aponta para o
+  próprio bundle; senão, procura images/capa.*. Devolve "" quando não há.
+*/ -}}
+{{- $capa := "" -}}
+{{- with .Params.images -}}
+  {{- $caminho := index . 0 -}}
+  {{- if hasPrefix $caminho $.RelPermalink -}}
+    {{- with $.Resources.Get (strings.TrimPrefix $.RelPermalink $caminho) }}{{ $capa = . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $capa }}{{ with .Resources.GetMatch "images/capa.*" }}{{ $capa = . }}{{ end }}{{ end -}}
+{{- return $capa -}}
