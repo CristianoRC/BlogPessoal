@@ -31,8 +31,8 @@
         <li><a href="/index.xml">Feed RSS</a></li>
       </ul>
     </nav>
-    <nav aria-label="Perfis">
-      <h2>Perfis</h2>
+    <nav aria-label="Links">
+      <h2>Links</h2>
       <ul>
         <li><a href="{{ $p.links.linkedin }}"{{ partial "externo.html" (dict "url" $p.links.linkedin "rel" "me") | safeHTMLAttr }}>LinkedIn</a></li>
         <li><a href="{{ $p.links.github }}"{{ partial "externo.html" (dict "url" $p.links.github "rel" "me") | safeHTMLAttr }}>GitHub</a></li>
