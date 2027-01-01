@@ -1,9 +1,10 @@
 ---
 title: "Passagem de parâmetros para a aplicação — C#"
+seoTitle: "Parâmetros de linha de comando em C# | Cristiano Cunha"
 author: "Cristiano Raffi Cunha"
 date: 2019-02-04T16:07:32.023Z
 lastmod: 2024-04-03T08:29:43-03:00
-description: "Como passar comandos do CLI para dentro da sua aplicação .NET C#."
+description: "Como receber parâmetros da linha de comando em uma aplicação .NET em C#: do array args do Main ao parse com a biblioteca CommandLineParser."
 draft: false
 categories:
   - CSharp

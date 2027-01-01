@@ -1,5 +1,6 @@
 ---
 title: "De uma chance a Aprendizagem Baseada em Projetos"
+seoTitle: "Aprendizagem baseada em projetos | Cristiano Cunha"
 author: "Cristiano Raffi Cunha"
 date: 2019-08-01T12:24:00.837Z
 lastmod: 2024-04-03T08:30:06-03:00

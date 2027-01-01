@@ -1,5 +1,6 @@
 ---
 title: "Otimizando Documentação Arquitetural com IA"
+seoTitle: "Documentação arquitetural com IA | Cristiano Cunha"
 author: "Cristiano Raffi Cunha"
 date: 2024-10-06
 lastmod: 2024-10-06

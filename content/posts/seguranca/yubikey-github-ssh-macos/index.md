@@ -1,9 +1,10 @@
 ---
 title: "Autenticando e assinando commits no GitHub com YubiKey no macOS, sem GPG"
+seoTitle: "GitHub com YubiKey no macOS, sem GPG | Cristiano Cunha"
 author: "Cristiano Raffi Cunha"
 date: 2026-08-04T00:00:00-03:00
 lastmod: 2026-08-12T00:00:00-03:00
-description: "Como configurar uma chave SSH FIDO2 residente na YubiKey para clone, push e assinatura de commits no GitHub a partir do macOS. Sem GPG, sem PIN digitado, apenas toque físico."
+description: "Chave SSH FIDO2 residente na YubiKey para clone, push e assinatura de commits no GitHub a partir do macOS. Sem GPG, sem PIN digitado, só o toque físico."
 draft: false
 categories:
   - Segurança

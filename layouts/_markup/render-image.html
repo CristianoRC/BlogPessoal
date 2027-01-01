@@ -1,15 +1,18 @@
 {{- /*
   Imagens escritas em Markdown: resolve o recurso do bundle para sair com largura e
   altura (evita salto de layout), carrega sob demanda a partir da segunda imagem e
-  vira figura com legenda quando a imagem tem título.
+  vira figura com legenda quando a imagem tem título. A primeira imagem do artigo
+  (a capa) sem alt, ou com alt genérico, recebe o título do artigo.
 */ -}}
 {{- $u := urls.Parse .Destination -}}
 {{- $img := .Page.Resources.Get (strings.TrimPrefix "./" $u.Path) -}}
 {{- $prioridade := eq .Ordinal 0 -}}
+{{- $alt := .PlainText -}}
+{{- if and $prioridade (or (not $alt) (in (slice "capa" "capa do capítulo") (lower $alt))) }}{{ $alt = printf "Capa do artigo %s" .Page.Title }}{{ end -}}
 {{- with .Title }}<figure>{{ end -}}
 {{- if $img -}}
-<img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .PlainText }}"{{ if $prioridade }} fetchpriority="high"{{ else }} loading="lazy" decoding="async"{{ end }}>
+<img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $alt }}"{{ if $prioridade }} fetchpriority="high"{{ else }} loading="lazy" decoding="async"{{ end }}>
 {{- else -}}
-<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ if not $prioridade }} loading="lazy" decoding="async"{{ end }}>
+<img src="{{ .Destination | safeURL }}" alt="{{ $alt }}"{{ if not $prioridade }} loading="lazy" decoding="async"{{ end }}>
 {{- end -}}
 {{- with .Title }}<figcaption>{{ . }}</figcaption></figure>{{ end -}}

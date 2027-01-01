@@ -1,5 +1,6 @@
 ---
 title: "Estatística para Devs: Como calcular e analisar Percentis de Tempo de Resposta"
+seoTitle: "Percentis de tempo de resposta para devs | Cristiano Cunha"
 author: "Cristiano Raffi Cunha"
 date: 2026-01-14T00:00:00-03:00
 lastmod: 2026-01-14T00:00:00-03:00

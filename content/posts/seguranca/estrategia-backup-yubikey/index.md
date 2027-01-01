@@ -1,5 +1,6 @@
 ---
 title: "Estratégia de backup de YubiKey: por que duas chaves, não uma"
+seoTitle: "Backup de YubiKey: por que ter duas chaves | Cristiano Cunha"
 author: "Cristiano Raffi Cunha"
 date: 2026-08-12T00:00:00-03:00
 lastmod: 2026-08-12T00:00:00-03:00

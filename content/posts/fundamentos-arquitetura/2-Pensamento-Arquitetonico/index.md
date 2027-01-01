@@ -1,9 +1,10 @@
 ---
 title: "Pensamento Arquitetônico - Fundamentos da Arquitetura de Software"
+seoTitle: "O que é pensamento arquitetônico | Cristiano Cunha"
 author: "Cristiano Raffi Cunha"
 date: 2024-09-04
 lastmod: 2024-09-04
-description: "O artigo explora o pensamento arquitetônico, destacando a importância de equilibrar amplitude técnica e decisões orientadas aos negócios para criar soluções eficientes."
+description: "O que é pensamento arquitetônico: equilibrar amplitude técnica com decisões orientadas ao negócio para criar soluções que funcionam."
 draft: false
 tableOfContents: false
 categories:

@@ -1,5 +1,6 @@
 ---
 title: "Gerando dados aleatórios para seus testes de unidade — Bogus C#"
+seoTitle: "Testes com dados aleatórios: Bogus em C# | Cristiano Cunha"
 author: "Cristiano Raffi Cunha"
 date: 2020-01-25T02:37:35.893Z
 lastmod: 2024-04-03T08:30:17-03:00

@@ -1,9 +1,10 @@
 ---
 title: "Introdução - Fundamentos da Arquitetura de Software"
+seoTitle: "Introdução à arquitetura de software | Cristiano Cunha"
 author: "Cristiano Raffi Cunha"
 date: 2024-07-26
 lastmod: 2024-07-26
-description: "O artigo apresenta uma introdução ao papel do arquiteto de software, destacando a complexidade de definir a arquitetura, os principais papéis de um arquiteto e a importância de tomar decisões equilibradas entre riscos, custos e estratégias de negócio."
+description: "Uma introdução ao papel do arquiteto de software: por que definir a arquitetura é difícil e como equilibrar riscos, custos e estratégia de negócio."
 draft: false
 tableOfContents: false
 categories:

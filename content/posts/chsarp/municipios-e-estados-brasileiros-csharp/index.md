@@ -1,5 +1,6 @@
 ---
 title: "Trabalhando com municípios e estados brasileiros — C#"
+seoTitle: "Municípios e estados brasileiros em C# | Cristiano Cunha"
 author: "Cristiano Raffi Cunha"
 date: 2017-09-15T23:11:53.808Z
 lastmod: 2024-04-03T08:29:19-03:00

@@ -1,5 +1,6 @@
 ---
 title: "Conectando ao SQL Server com autenticação Active Directory (Kerberos) no DBeaver pelo macOS"
+seoTitle: "SQL Server com Kerberos no DBeaver no macOS | Cristiano Cunha"
 author: "Cristiano Raffi Cunha"
 date: 2026-06-15T00:00:00-03:00
 lastmod: 2026-06-15T00:00:00-03:00

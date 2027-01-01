@@ -1,12 +1,17 @@
 {{- $p := site.Params -}}
 {{- $ehPost := and .IsPage (eq .Section "posts") -}}
 {{- $titulo := printf "%s | %s" .Title $p.nomeCurto -}}
-{{- if .IsHome }}{{ $titulo = printf "Blog de %s: arquitetura de software, plataforma e segurança" $p.nomeCurto }}
+{{- if .IsHome }}{{ $titulo = printf "Blog de %s: arquitetura, segurança e engenharia" $p.nomeCurto }}
 {{- else if eq .Kind "404" }}{{ $titulo = printf "Página não encontrada | %s" $p.nomeCurto }}
 {{- else if eq .Kind "term" }}{{ $titulo = printf "Artigos sobre %s | %s" .Title $p.nomeCurto }}
 {{- else if eq .Kind "taxonomy" }}{{ $titulo = printf "%s do blog | %s" .Title $p.nomeCurto }}{{ end -}}
+{{- with .Params.seoTitle }}{{ $titulo = . }}{{ end -}}
 {{- $desc := .Description -}}
-{{- if not $desc }}{{ if $ehPost }}{{ $desc = .Summary | plainify | htmlUnescape | truncate 160 }}{{ else }}{{ $desc = $p.description }}{{ end }}{{ end -}}
+{{- if not $desc -}}
+  {{- if $ehPost }}{{ $desc = .Summary | plainify | htmlUnescape | truncate 155 }}
+  {{- else if eq .Kind "term" }}{{ $desc = printf "Artigos %s %s no blog de %s, Staff Software Engineer e Arquiteto de Software." (cond (eq .Data.Plural "tags") "com a tag" "na categoria") .Title $p.nomeCurto }}
+  {{- else }}{{ $desc = $p.description }}{{ end -}}
+{{- end -}}
 {{- $img := $p.imagem | absURL -}}
 {{- $alt := printf "%s, %s" $p.nome $p.cargo -}}
 {{- $w := 1200 }}{{ $h := 630 -}}

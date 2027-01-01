@@ -1,5 +1,6 @@
 ---
 title: "10 passos para escrever testes de unidade mais eficientes"
+seoTitle: "10 passos para testes de unidade eficientes | Cristiano Cunha"
 author: "Cristiano Raffi Cunha"
 date: 2020-05-31T14:02:34.413Z
 lastmod: 2024-04-03T08:30:24-03:00

@@ -1,5 +1,6 @@
 ---
 title: "Como escrever um código mais limpo — Nomes Significativos"
+seoTitle: "Código limpo: nomes significativos | Cristiano Cunha"
 author: "Cristiano Raffi Cunha"
 date: 2019-09-29T20:57:04.102Z
 lastmod: 2024-04-03T08:30:11-03:00
