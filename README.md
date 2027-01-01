@@ -58,8 +58,8 @@ O domínio customizado vem do arquivo [CNAME](CNAME). Se ele for removido do rep
 
 | Caminho | Conteúdo |
 | --- | --- |
-| [config/_default/hugo.toml](config/_default/hugo.toml) | baseURL, idioma, paginação, realce de código, Disqus, saída `llms.txt` |
-| [config/_default/params.toml](config/_default/params.toml) | nome, cargo, e-mail, links dos perfis, ids de verificação e do Clarity |
+| [config/_default/hugo.toml](config/_default/hugo.toml) | baseURL, idioma, paginação, realce de código, saída `llms.txt` |
+| [config/_default/params.toml](config/_default/params.toml) | nome, cargo, e-mail, links dos perfis, ids de verificação, do Clarity e do giscus |
 | [config/_default/menus.toml](config/_default/menus.toml) | menu do topo e páginas do site principal listadas no rodapé |
 | [layouts/](layouts/) | templates: `home`, `page` (artigo), `section`, `taxonomy`, `term`, `404` e as partials em `_partials/` |
 | [layouts/_markup/](layouts/_markup/) | render hooks do Markdown: links externos em outra aba, imagens com dimensões, tabelas com rolagem |
@@ -67,4 +67,4 @@ O domínio customizado vem do arquivo [CNAME](CNAME). Se ele for removido do rep
 | [assets/css/chroma.css](assets/css/chroma.css) | realce de sintaxe (gerado com `hugo gen chromastyles`, estilos `github` e `github-dark`) |
 | [static/fonts/](static/fonts/) | Saira Extra Condensed e Open Sans, as mesmas do site principal |
 
-Os comentários usam Disqus, pelo template interno do Hugo. Para desligar, basta remover `services.disqus` do `hugo.toml`.
+Os comentários usam [giscus](https://giscus.app): cada artigo vira uma discussion na categoria Announcements das Discussions deste repositório, e o iframe só carrega quando a pessoa chega ao fim do artigo. Não há cookie para quem só lê; para comentar é preciso entrar com o GitHub. O app giscus precisa estar instalado no repositório. Os ids ficam no bloco `[giscus]` do `params.toml`; para desligar, basta remover o bloco.

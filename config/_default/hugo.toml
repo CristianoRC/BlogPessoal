@@ -14,9 +14,6 @@ capitalizeListTitles = false
 [pagination]
   pagerSize = 5
 
-[services.disqus]
-  shortname = 'http-blog-cristianoprogramador-com'
-
 [markup]
   [markup.highlight]
     codeFences = true

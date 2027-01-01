@@ -9,6 +9,13 @@ clarity = 'lqsdiscks0'
 google = 'LAWss35SXDdovnnYs9qjxYEiRV0qIfDqXcPHWL_i_xM'
 bing = 'CDC4BE55A84F0A50CEFE5AC4AF2D444E'
 
+# Comentários via giscus (GitHub Discussions). Ids vindos de https://giscus.app; remova o bloco para desligar.
+[giscus]
+  repo = 'CristianoRC/BlogPessoal'
+  repoId = 'MDEwOlJlcG9zaXRvcnkyOTMxODY4NjE='
+  category = 'Announcements'
+  categoryId = 'DIC_kwDOEXmtLc4DO758'
+
 [links]
   site = 'https://www.cristianoprogramador.com/'
   linkedin = 'https://www.linkedin.com/in/cristianorc/'
