@@ -48,3 +48,15 @@ capitalizeListTitles = false
 
 [sitemap]
   changefreq = 'weekly'
+
+# Tags e categorias ficam fora do índice e do sitemap: são listas finas, os artigos já estão lá.
+[[cascade]]
+  [cascade.sitemap]
+    disable = true
+  [cascade.target]
+    kind = 'taxonomy'
+[[cascade]]
+  [cascade.sitemap]
+    disable = true
+  [cascade.target]
+    kind = 'term'

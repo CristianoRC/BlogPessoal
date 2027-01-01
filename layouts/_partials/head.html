@@ -28,7 +28,7 @@
 <meta name="google-site-verification" content="{{ $p.google }}">
 <meta name="msvalidate.01" content="{{ $p.bing }}">
 <meta name="theme-color" content="#25303f">
-{{ if eq .Kind "404" -}}
+{{ if or (eq .Kind "404") (eq .Kind "taxonomy") (eq .Kind "term") -}}
 <meta name="robots" content="noindex">
 {{ else -}}
 <meta name="robots" content="max-image-preview:large">
