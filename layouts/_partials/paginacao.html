@@ -1,0 +1,7 @@
+{{ if gt .TotalPages 1 }}
+<nav class="paginacao" aria-label="Paginação">
+  {{ with .Prev }}<a class="botao" href="{{ .URL }}">Artigos mais recentes</a>{{ else }}<span></span>{{ end }}
+  <span class="pagina">Página {{ .PageNumber }} de {{ .TotalPages }}</span>
+  {{ with .Next }}<a class="botao" href="{{ .URL }}">Artigos mais antigos</a>{{ else }}<span></span>{{ end }}
+</nav>
+{{ end }}

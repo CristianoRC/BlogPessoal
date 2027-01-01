@@ -1,0 +1,24 @@
+{{ define "main" }}
+<header class="cabecalho">
+  <div class="largura estreita">
+    <h1>Blog <span>de Cristiano Cunha</span></h1>
+    {{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </div>
+</header>
+<section class="bloco">
+  <div class="largura estreita">
+    {{ $pag := .Paginate (where site.RegularPages "Section" "posts") }}
+    <h2>{{ if eq $pag.PageNumber 1 }}Últimos artigos{{ else }}Artigos, página {{ $pag.PageNumber }}{{ end }}</h2>
+    {{ partial "lista.html" $pag.Pages }}
+    {{ partial "paginacao.html" $pag }}
+  </div>
+</section>
+<section class="bloco alternado">
+  <div class="largura estreita">
+    <h2>Assuntos</h2>
+    <p class="intro">Os artigos agrupados por categoria. Para um recorte mais fino, há também as tags.</p>
+    {{ partial "etiquetas.html" site.Taxonomies.categories }}
+    <p class="mais"><a href="/tags/">Ver todas as tags</a></p>
+  </div>
+</section>
+{{ end }}

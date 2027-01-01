@@ -1,38 +1,50 @@
-baseURL = 'http://blog.cristianoprogramador.com'
-copyright = "{year}"
-languageCode = 'pt-br'
+baseURL = 'https://blog.cristianoprogramador.com/'
+title = 'Blog de Cristiano Cunha'
 defaultContentLanguage = 'pt'
-theme = 'enchanted-lowkey'
-title = 'Blog - Cristiano Raffi Cunha'
+timeZone = 'America/Sao_Paulo'
 enableRobotsTXT = true
-summaryLength = 15
+summaryLength = 40
+capitalizeListTitles = false
+
+[languages.pt]
+  locale = 'pt-BR'
+  label = 'Português'
+  weight = 1
 
 [pagination]
   pagerSize = 5
 
-[services]
-  [services.disqus]
-    shortname = 'http-blog-cristianoprogramador-com'
+[services.disqus]
+  shortname = 'http-blog-cristianoprogramador-com'
 
 [markup]
   [markup.highlight]
-    anchorLineNos = false
     codeFences = true
     guessSyntax = false
-    hl_Lines = ''
-    hl_inline = false
-    lineAnchors = ''
-    lineNoStart = 1
     lineNos = false
-    lineNumbersInTable = false
-    noClasses = true
-    noHl = false
-    style = 'dracula'
+    noClasses = false
     tabWidth = 4
-  [markup.goldmark]
-    [markup.goldmark.extensions]
-      [markup.goldmark.extensions.passthrough]
-        enable = true
-        [markup.goldmark.extensions.passthrough.delimiters]
-          block = [['$$', '$$'], ['\[', '\]']]
-          inline = [['$', '$'], ['\(', '\)']]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+  [markup.goldmark.renderer]
+    # Os artigos são de autoria própria e alguns usam HTML direto, como <details>.
+    unsafe = true
+  [markup.goldmark.parser]
+    wrapStandAloneImageWithinParagraph = false
+  [markup.goldmark.extensions.passthrough]
+    enable = true
+    [markup.goldmark.extensions.passthrough.delimiters]
+      block = [['$$', '$$'], ['\[', '\]']]
+      inline = [['$', '$'], ['\(', '\)']]
+
+[outputFormats.llms]
+  mediaType = 'text/plain'
+  baseName = 'llms'
+  isPlainText = true
+
+[outputs]
+  home = ['html', 'rss', 'llms']
+
+[sitemap]
+  changefreq = 'weekly'

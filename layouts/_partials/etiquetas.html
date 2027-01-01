@@ -1,0 +1,6 @@
+{{- /* Recebe uma taxonomia (site.Taxonomies.categories ou .Data.Terms) e lista os termos por quantidade de artigos. */ -}}
+<ul class="etiquetas">
+  {{ range .ByCount }}
+  <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span aria-label="{{ .Count }} {{ if eq .Count 1 }}artigo{{ else }}artigos{{ end }}">{{ .Count }}</span></a></li>
+  {{ end }}
+</ul>

@@ -6,7 +6,7 @@ description: ""
 draft: false
 categories:
   - CSharp
-  - Seguranca
+  - Segurança
 tags:
   - C#
   - .NET

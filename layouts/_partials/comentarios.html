@@ -1,0 +1,6 @@
+{{ if site.Config.Services.Disqus.Shortname }}
+<section class="comentarios" id="comentarios">
+  <h2>Comentários</h2>
+  {{ template "_internal/disqus.html" . }}
+</section>
+{{ end }}

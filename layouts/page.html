@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{- $p := site.Params -}}
+<header class="cabecalho artigo-cabecalho">
+  <div class="largura estreita">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+      {{ if gt (.Lastmod.Sub .Date).Hours 24 }}<span>Atualizado em {{ .Lastmod | time.Format ":date_long" }}</span>{{ end }}
+      <span>{{ .ReadingTime }} min de leitura</span>
+      {{ with .GetTerms "categories" }}<span>{{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}</span>{{ end }}
+    </p>
+  </div>
+</header>
+<div class="largura estreita">
+  <article class="artigo">
+    {{ if and .Params.tableOfContents .TableOfContents }}
+    <nav class="sumario" aria-labelledby="sumario-titulo">
+      <h2 id="sumario-titulo">Neste artigo</h2>
+      {{ .TableOfContents }}
+    </nav>
+    {{ end }}
+    <div class="texto">{{ .Content }}</div>
+    <footer class="artigo-rodape">
+      {{ with .GetTerms "tags" }}
+      <section>
+        <h2>Tags</h2>
+        <p class="etiquetas">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>
+      </section>
+      {{ end }}
+      {{ partial "autor.html" . }}
+      {{- $antigo := "" }}{{ $novo := "" -}}
+      {{- with .PrevInSection }}{{ if .Date.Before $.Date }}{{ $antigo = . }}{{ else }}{{ $novo = . }}{{ end }}{{ end -}}
+      {{- with .NextInSection }}{{ if .Date.Before $.Date }}{{ $antigo = . }}{{ else }}{{ $novo = . }}{{ end }}{{ end -}}
+      {{ if or $antigo $novo }}
+      <nav class="vizinhos" aria-label="Outros artigos">
+        {{ with $antigo }}<a class="anterior" href="{{ .RelPermalink }}"><span class="rotulo">Artigo anterior</span><span class="titulo">{{ .Title }}</span></a>{{ end }}
+        {{ with $novo }}<a class="proximo" href="{{ .RelPermalink }}"><span class="rotulo">Artigo seguinte</span><span class="titulo">{{ .Title }}</span></a>{{ end }}
+      </nav>
+      {{ end }}
+      {{ partial "comentarios.html" . }}
+    </footer>
+  </article>
+</div>
+{{ end }}

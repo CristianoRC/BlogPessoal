@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{- $categoria := eq .Data.Plural "categories" -}}
+{{- $n := len .Pages -}}
+<header class="cabecalho">
+  <div class="largura estreita">
+    <p class="sobretitulo">{{ if $categoria }}Categoria{{ else }}Tag{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ with .Params.lead }}{{ . }} {{ end }}{{ $n }} {{ if eq $n 1 }}artigo{{ else }}artigos{{ end }} {{ if $categoria }}nesta categoria{{ else }}com esta tag{{ end }}.</p>
+  </div>
+</header>
+<section class="bloco">
+  <div class="largura estreita">
+    {{ $pag := .Paginate .Pages }}
+    {{ partial "lista.html" $pag.Pages }}
+    {{ partial "paginacao.html" $pag }}
+  </div>
+</section>
+{{ end }}
